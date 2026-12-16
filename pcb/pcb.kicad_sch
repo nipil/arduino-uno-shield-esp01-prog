@@ -4756,7 +4756,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "22uF"
 			(at 245.11 133.7309 0)
 			(effects
 				(font
