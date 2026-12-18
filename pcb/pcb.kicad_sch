@@ -2757,7 +2757,7 @@
 	)
 	(text "During ESP prog using CH340G USB-to-serial:\n- UNO RESET will be LOW\n- UNO RX/TX will be high impedence\n- ESP_RX links to UNO_RX which is CH340_TX\n- ESP_TX links to UNO_TX which is CH340_RX"
 		(exclude_from_sim no)
-		(at 118.11 34.798 0)
+		(at 118.364 19.304 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2872,7 +2872,17 @@
 		)
 		(uuid "7c047c55-f9c9-4af3-8806-ba90b5d4d99f")
 	)
-	(text "UNO 5V TTL VIH is 2V and ESP 3V3 CMOS VOH is 3V\nSo VOH > VIH and UNO reads ESP high as high\n\nUNO 5V TTL VIL is 0.8V and ESP 3V3 CMOS VOL is 0.3V\nSo VOL < VIL and UNO reads ESP low as low"
+	(text "Divider between CH340G and ESP01 is (R1+R12)/(R2+R3+R1+R10)\n\nThis takes nominal 5V and brings it to nominal 3.43V (OK for ESP8266)\n\nCH340G 5V TTL VOH is 2.4V and ESP 3V3 CMOS VIH is 2.3V\nWARNING: with safety divider, ESP won't read high if UNO VOUT<3.465V\n\nCH340G 5V TTL VOL is 0.4V and ESP 3V3 CMOS VIL is 1V\nDivider further reduces UNO VOL, so VOL < VIL and ESP reads UNO low as low"
+		(exclude_from_sim no)
+		(at 146.05 132.334 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "8cb48b11-f777-460e-b079-90d7240b3f5d")
+	)
+	(text "CH340G 5V TTL VIH is 2V and ESP 3V3 CMOS VOH is 3V\nSo VOH > VIH and UNO reads ESP high as high\n\nCH340G 5V TTL VIL is 0.8V and ESP 3V3 CMOS VOL is 0.3V\nSo VOL < VIL and UNO reads ESP low as low"
 		(exclude_from_sim no)
 		(at 140.462 58.674 0)
 		(effects
@@ -2882,15 +2892,29 @@
 		)
 		(uuid "93fc9c21-eab9-4bd4-b93c-524080b14f21")
 	)
-	(text "Divider takes nominal UNO 5V and brings it to nominal 3.3V for ESP\n\nUNO 5V TTL VOH is 2.4V and ESP 3V3 CMOS VIH is 2.3V\nWARNING: with safety divider, ESP won't read high if UNO VOUT<3.465V\n\nUNO 5V TTL VOL is 0.4V and ESP 3V3 CMOS VIL is 1V\nDivider further reduces UNO VOL, so VOL < VIL and ESP reads UNO low as low"
+	(text "Remember additional protection diode R10 to CH340G RX\n"
 		(exclude_from_sim no)
-		(at 141.986 124.206 0)
+		(at 141.986 30.226 0)
 		(effects
 			(font
 				(size 1.27 1.27)
+				(italic yes)
+				(color 0 192 0 1)
 			)
 		)
-		(uuid "9d0e71d1-117f-4126-88fb-b60bdbeeb834")
+		(uuid "9b734f74-16a8-43d8-b831-31325927f11b")
+	)
+	(text "Remember additional protection diode R12 from CH340G TX\n"
+		(exclude_from_sim no)
+		(at 142.494 73.406 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+				(color 0 192 0 1)
+			)
+		)
+		(uuid "9c47d0d3-658f-4a5a-9aba-d2c7e3002907")
 	)
 	(text "UNO programming using\nUSB-to-serial chip with\neither CH340G or Atmega\n16U2. Some protection\nresistors to isolate\nconflicting outputs\nwhen 328P PD0/PD1 are\neventually driving."
 		(exclude_from_sim no)
@@ -2911,6 +2935,16 @@
 			)
 		)
 		(uuid "bdcea661-7671-4856-b1cf-566c5b4a2d63")
+	)
+	(text "Acts as a protection\ndiode too for when\nfor conflicting UNO\nvs ESP outputs"
+		(exclude_from_sim no)
+		(at 129.794 81.534 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "cd17f5e4-0890-4ba7-831d-101d21b4edba")
 	)
 	(text "Arduino uno USB voltage to 5V\n- FDN304V P-channel power MOSFET with min 0.15R on-resistance\n- USB high-speed can only power 500mA without negociation\n- should be far enough to power wifi without peripherals\n"
 		(exclude_from_sim yes)
@@ -2934,6 +2968,16 @@
 		)
 		(uuid "ed875679-f82f-4500-b823-d0c0b8036539")
 	)
+	(text "Protection diode\nfor conflicting\nUNO/ESP outputs"
+		(exclude_from_sim no)
+		(at 127.508 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "f42dcbc3-3ea5-41e9-922e-2083943b1825")
+	)
 	(junction
 		(at 22.86 38.1)
 		(diameter 0)
@@ -2945,6 +2989,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "42b79462-debe-4236-87a4-9348174303da")
+	)
+	(junction
+		(at 139.7 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "45ee35bc-2f23-427d-bfc3-b8ba551c9819")
 	)
 	(junction
 		(at 54.61 92.71)
@@ -2983,12 +3033,6 @@
 		(uuid "ab8f0e43-933f-46e2-b17e-5f35c536f429")
 	)
 	(junction
-		(at 139.7 52.07)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bd9d858f-1cbb-4f3c-b517-3c7143bca73c")
-	)
-	(junction
 		(at 217.17 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3001,7 +3045,7 @@
 		(uuid "e50a1c3f-87a4-45b4-a13f-d042ec8b5254")
 	)
 	(junction
-		(at 139.7 86.36)
+		(at 143.51 90.17)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fa1c69b1-09f2-4088-afb7-aa32ed1d6904")
@@ -3150,7 +3194,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 86.36) (xy 139.7 86.36)
+			(xy 121.92 90.17) (xy 143.51 90.17)
 		)
 		(stroke
 			(width 0)
@@ -3190,7 +3234,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 106.68) (xy 139.7 109.22)
+			(xy 143.51 110.49) (xy 143.51 113.03)
 		)
 		(stroke
 			(width 0)
@@ -3200,7 +3244,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 52.07) (xy 158.75 52.07)
+			(xy 118.11 52.07) (xy 139.7 52.07)
 		)
 		(stroke
 			(width 0)
@@ -3260,7 +3304,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 86.36) (xy 139.7 88.9)
+			(xy 143.51 90.17) (xy 143.51 92.71)
 		)
 		(stroke
 			(width 0)
@@ -3340,6 +3384,16 @@
 	)
 	(wire
 		(pts
+			(xy 139.7 46.99) (xy 139.7 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f27fa34-e713-46fd-940c-e3e3a13f5bab")
+	)
+	(wire
+		(pts
 			(xy 217.17 55.88) (xy 242.57 55.88)
 		)
 		(stroke
@@ -3370,7 +3424,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 96.52) (xy 139.7 99.06)
+			(xy 143.51 100.33) (xy 143.51 102.87)
 		)
 		(stroke
 			(width 0)
@@ -3410,7 +3464,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 73.66) (xy 139.7 76.2)
+			(xy 143.51 77.47) (xy 143.51 80.01)
 		)
 		(stroke
 			(width 0)
@@ -3580,7 +3634,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 86.36) (xy 158.75 86.36)
+			(xy 143.51 90.17) (xy 162.56 90.17)
 		)
 		(stroke
 			(width 0)
@@ -3597,16 +3651,6 @@
 			(type default)
 		)
 		(uuid "b6912454-10bc-4a58-a535-dd3a76d137a6")
-	)
-	(wire
-		(pts
-			(xy 139.7 48.26) (xy 139.7 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b82bddd6-a2b4-4f1e-9fbe-2558e78c96a0")
 	)
 	(wire
 		(pts
@@ -3650,7 +3694,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 83.82) (xy 139.7 86.36)
+			(xy 143.51 87.63) (xy 143.51 90.17)
 		)
 		(stroke
 			(width 0)
@@ -3730,16 +3774,6 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 52.07) (xy 139.7 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d7294f37-9771-45b8-b051-b8a102d2148e")
-	)
-	(wire
-		(pts
 			(xy 234.95 124.46) (xy 241.3 124.46)
 		)
 		(stroke
@@ -3780,6 +3814,16 @@
 	)
 	(wire
 		(pts
+			(xy 139.7 52.07) (xy 158.75 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2e20e3c-c125-4dc0-9215-66d7c62b07a3")
+	)
+	(wire
+		(pts
 			(xy 224.79 53.34) (xy 224.79 64.77)
 		)
 		(stroke
@@ -3807,6 +3851,16 @@
 			(type default)
 		)
 		(uuid "ecb8e05b-dfc2-4e20-8dc1-9c0c0fd3be66")
+	)
+	(wire
+		(pts
+			(xy 139.7 34.29) (xy 139.7 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee0b8acc-d632-4aa2-8add-972663209d71")
 	)
 	(wire
 		(pts
@@ -3869,7 +3923,7 @@
 		(uuid "faa81efe-d10e-481b-b457-4a66626db6ae")
 	)
 	(label "RUN_RX"
-		(at 158.75 86.36 0)
+		(at 162.56 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3889,7 +3943,7 @@
 		(uuid "0d6d4f6c-e612-4de4-a7a4-7361d88fd99c")
 	)
 	(label "UNO_RX"
-		(at 139.7 73.66 0)
+		(at 143.51 77.47 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3939,7 +3993,7 @@
 		(uuid "27599083-a768-43c9-9c8c-3f9b7f1582c5")
 	)
 	(label "PROG_RX"
-		(at 118.11 86.36 0)
+		(at 121.92 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4229,12 +4283,12 @@
 		(uuid "f3be32db-b76e-42a7-b19d-cc31ed2961af")
 	)
 	(label "UNO_TX"
-		(at 139.7 48.26 0)
+		(at 139.7 34.29 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "fb33538b-97d4-40b4-8594-692412e0eb06")
 	)
@@ -4459,7 +4513,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 139.7 92.71 0)
+		(at 143.51 96.52 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4468,7 +4522,7 @@
 		(fields_autoplaced yes)
 		(uuid "2370dea1-1c59-436b-bad9-b460e6209cba")
 		(property "Reference" "R2"
-			(at 142.24 91.4399 0)
+			(at 146.05 95.2499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4476,8 +4530,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
-			(at 142.24 93.9799 0)
+		(property "Value" "2.2k"
+			(at 146.05 97.7899 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4486,7 +4540,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
-			(at 137.922 92.71 90)
+			(at 141.732 96.52 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4495,7 +4549,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 139.7 92.71 0)
+			(at 143.51 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4504,7 +4558,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 139.7 92.71 0)
+			(at 143.51 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4592,6 +4646,76 @@
 			(project ""
 				(path "/e611f806-e4d1-4f8b-b799-ac6ffd8c1e3f"
 					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 45.72 102.87 0)
+		(unit 1)
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board no)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "2e1e9588-d12a-4b36-b71f-e1491b205bd3")
+		(property "Reference" "R10"
+			(at 48.26 101.5999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 48.26 104.1399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 43.942 102.87 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 45.72 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 45.72 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "c02daf68-8296-4015-87b3-b97124e57cc4")
+		)
+		(pin "1"
+			(uuid "a84453a7-10be-437e-a031-d8c2a99f189d")
+		)
+		(instances
+			(project "pcb"
+				(path "/e611f806-e4d1-4f8b-b799-ac6ffd8c1e3f"
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -4978,6 +5102,76 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 139.7 43.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "55870b3f-19bd-47c0-aa23-bf8205456bbc")
+		(property "Reference" "R13"
+			(at 142.24 41.9099 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 142.24 44.4499 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
+			(at 137.922 43.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 139.7 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 139.7 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f4b14fa4-6631-4594-a0fe-761994977d98")
+		)
+		(pin "2"
+			(uuid "d9d501bd-354d-40da-8a23-a2f079b1d78f")
+		)
+		(instances
+			(project "pcb"
+				(path "/e611f806-e4d1-4f8b-b799-ac6ffd8c1e3f"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:LED")
 		(at 199.39 43.18 180)
 		(unit 1)
@@ -5203,7 +5397,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 139.7 80.01 0)
+		(at 143.51 83.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5212,7 +5406,7 @@
 		(fields_autoplaced yes)
 		(uuid "594f3876-5641-4130-bacf-86b12cfccb1d")
 		(property "Reference" "R1"
-			(at 142.24 78.7399 0)
+			(at 146.05 82.5499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5221,7 +5415,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 142.24 81.2799 0)
+			(at 146.05 85.0899 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5230,7 +5424,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
-			(at 137.922 80.01 90)
+			(at 141.732 83.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5239,7 +5433,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 139.7 80.01 0)
+			(at 143.51 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5248,7 +5442,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 139.7 80.01 0)
+			(at 143.51 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5614,7 +5808,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 139.7 102.87 0)
+		(at 143.51 106.68 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5623,7 +5817,7 @@
 		(fields_autoplaced yes)
 		(uuid "6f50bb68-83d9-4d0d-99e4-b515ca57f370")
 		(property "Reference" "R3"
-			(at 142.24 101.5999 0)
+			(at 146.05 105.4099 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5631,8 +5825,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
-			(at 142.24 104.1399 0)
+		(property "Value" "2.2k"
+			(at 146.05 107.9499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5641,7 +5835,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
-			(at 137.922 102.87 90)
+			(at 141.732 106.68 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5650,7 +5844,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 139.7 102.87 0)
+			(at 143.51 106.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5659,7 +5853,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 139.7 102.87 0)
+			(at 143.51 106.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5952,7 +6146,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 139.7 109.22 0)
+		(at 143.51 113.03 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5961,7 +6155,7 @@
 		(fields_autoplaced yes)
 		(uuid "843a8fab-0c14-4c80-9505-3753b97b29ea")
 		(property "Reference" "#PWR04"
-			(at 139.7 115.57 0)
+			(at 143.51 119.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5970,7 +6164,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 139.7 114.3 0)
+			(at 143.51 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5978,7 +6172,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 139.7 109.22 0)
+			(at 143.51 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5987,7 +6181,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 139.7 109.22 0)
+			(at 143.51 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5996,7 +6190,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 139.7 109.22 0)
+			(at 143.51 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6287,7 +6481,7 @@
 		(lib_id "Device:R")
 		(at 54.61 102.87 0)
 		(unit 1)
-		(exclude_from_sim no)
+		(exclude_from_sim yes)
 		(in_bom no)
 		(on_board no)
 		(dnp yes)
@@ -6750,76 +6944,6 @@
 			(project ""
 				(path "/e611f806-e4d1-4f8b-b799-ac6ffd8c1e3f"
 					(reference "J2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 45.72 102.87 0)
-		(unit 1)
-		(exclude_from_sim yes)
-		(in_bom no)
-		(on_board no)
-		(dnp yes)
-		(fields_autoplaced yes)
-		(uuid "d251c57d-0a98-44be-a33f-36877f8991d5")
-		(property "Reference" "R10"
-			(at 48.26 101.5999 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 48.26 104.1399 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 43.942 102.87 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 45.72 102.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 45.72 102.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f1a6a7df-d72d-4e6e-bb0c-4bd9a3c35094")
-		)
-		(pin "2"
-			(uuid "972e2bf1-95b1-4f4d-a9f6-25441c595884")
-		)
-		(instances
-			(project ""
-				(path "/e611f806-e4d1-4f8b-b799-ac6ffd8c1e3f"
-					(reference "R10")
 					(unit 1)
 				)
 			)
